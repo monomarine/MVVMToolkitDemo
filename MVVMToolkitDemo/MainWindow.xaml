@@ -1,0 +1,35 @@
+﻿<Window x:Class="MVVMToolkitDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MVVMToolkitDemo"
+        xmlns:VM="clr-namespace:MVVMToolkitDemo.ViewModels"
+        xmlns:Views="clr-namespace:MVVMToolkitDemo.Views"
+        mc:Ignorable="d"
+        Title="Battle" Height="600" Width="900">
+    <Window.DataContext>
+        <VM:BattleViewModel/>
+    </Window.DataContext>
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- команды -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="5">
+            <Button Content="Атака" Margin="5"/>
+            <Button Content="Защита"  Margin="5"/>
+            <Button Content="Лечение"  Margin="5"/>
+            <Button Content="Пас"  Margin="5"/>
+            <Button Content="Сохранить"  Margin="20,5,5,5"/>
+        </StackPanel>
+
+        <!-- бойцы -->
+        <ListView Grid.Row="1"
+                  HorizontalContentAlignment="Stretch"
+                  Margin="5">
+        </ListView>
+    </Grid>
+</Window>
